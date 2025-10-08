@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Home · samriss!{% endblock %}
+{% block header %}
+<span class="fun-hover">Spellchecker</span> Trie
+<span class="badge bg-secondary ms-2">{{ count }}</span>
+{% endblock %}
+
+
+{% block content %}
+<p class="lead">
+  A small web app that lets you search a Trie-based word list: check spelling, find words by prefix, and temporarily remove words all based on the dictionary selected in the menu.
+</p>
+
+
+<div class="my-4 text-center">
+  <div class="hero-click d-inline-block">
+    <img
+      id="hero-img"
+      src="{{ url_for('static', filename='images/hero.png') }}"
+      alt="Beskriv bilden här"
+      class="img-fluid rounded-3 shadow-sm click-fun"
+      style="max-height: 320px; object-fit: cover; cursor: pointer;"
+      draggable="false"
+    >
+  </div>
+</div>
+
+
+<div class="row g-4 mt-2">
+  <div class="col-md-4">
+    <a class="feature-link" href="{{ url_for('check') }}">
+      <div class="card feature-card h-100 p-3">
+        <h3 class="h5 mb-2">Check word</h3>
+        <p class="text-muted mb-0">Check if a word exists</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a class="feature-link" href="{{ url_for('prefix_search') }}">
+      <div class="card feature-card h-100 p-3">
+        <h3 class="h5 mb-2">Prefix search</h3>
+        <p class="text-muted mb-0">List words that start with a prefix.</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-md-4">
+    <a class="feature-link" href="{{ url_for('remove_word') }}">
+      <div class="card feature-card h-100 p-3">
+        <h3 class="h5 mb-2">Remove word</h3>
+        <p class="text-muted mb-0">Remove a word for this session.</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+{% endblock %}

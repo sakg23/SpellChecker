@@ -1,0 +1,209 @@
+/* ====== Grundinställningar ====== */
+:root {
+  --radius: 0.75rem;
+   --bs-light-rgb: 245, 247, 251; 
+  --shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+
+
+html, body { scroll-behavior: smooth; }
+
+.container { max-width: 960px; }
+
+/* ====== Typografi ====== */
+.navbar-brand { font-weight: 700; letter-spacing: .3px; }
+h1.display-5, h1, h2, h3 { letter-spacing: .2px; }
+
+/* ====== Form & kontroller ====== */
+.form-control, .form-select, .btn, .card, .list-group-item { border-radius: var(--radius); }
+
+.form-control:focus, .form-select:focus {
+  /* primärfärg i både ljust och mörkt läge */
+  box-shadow: 0 0 0 .2rem rgba(var(--bs-primary-rgb), .18);
+}
+
+/* ====== Listor & tabeller ====== */
+.list-group-item { transition: background-color .15s ease, transform .05s ease; }
+.list-group-item:hover { background-color: var(--bs-tertiary-bg); }
+
+.table-scroll {
+  max-height: 60vh;
+  overflow: auto;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+.table { margin-bottom: 0; }
+.table td, .table th { vertical-align: middle; }
+
+/* ====== Alerts ====== */
+.alert { border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* ====== Nav ====== */
+.navbar { box-shadow: 0 4px 16px rgba(0,0,0,.08);
+height: 100px; }
+/* Låt Bootstrap sköta färger; vi markerar bara vikt visuellt */
+.navbar .nav-link.active { font-weight: 600; }
+
+/* ====== Hjälpklasser ====== */
+/* Använd Bootstrap-variabler så färgen passar i båda teman */
+.highlight {
+  background: var(--bs-warning-bg-subtle);
+  color: var(--bs-warning-text-emphasis);
+  border: 1px solid var(--bs-warning-border-subtle);
+  padding: 0 .2rem;
+  border-radius: .25rem;
+  font-weight: 600;
+}
+
+/* Mindre skärmar: lite extra luft mellan kort */
+@media (max-width: 576px) {
+  .card { margin-bottom: .5rem; }
+}
+
+
+.hero-banner {
+  background: url("/static/images/hero.png") center/cover no-repeat;
+  min-height: 240px;
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08) inset;
+}
+@media (min-width: 992px) {
+  .hero-banner { min-height: 320px; }
+}
+
+
+.fun-hover{
+  position: relative;
+  display: inline-block;
+  font-weight: 800;
+
+  background: linear-gradient(90deg,#696b6e,#b5acc7,#180e13,#f9c8a0,#20c997,#486fa9);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  transition: transform .2s ease, filter .2s ease;
+}
+
+/* Underline som “ritas” in vid hover */
+.fun-hover::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -.15rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#696b6e,#b5acc7,#180e13,#f9c8a0,#20c997,#486fa9);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .28s ease;
+  opacity: .9;
+}
+
+/* Lev lite: shimmer + lätt pop + glow */
+.fun-hover:hover{
+  animation: funGradient 2.2s linear infinite;
+  transform: translateY(-1px) scale(1.02);
+  filter: drop-shadow(0 4px 14px rgba(13,110,253,.35));
+}
+.fun-hover:hover::after{ transform: scaleX(1); }
+
+/* Loopar gradienten över texten */
+@keyframes funGradient{
+  to { background-position: 300% 0; }
+}
+
+/* Respekt för användare som vill minimera rörelse */
+@media (prefers-reduced-motion: reduce){
+  .fun-hover:hover{
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+  .fun-hover::after{ transition: none; }
+}
+
+.navbar .nav-link.active { font-size: 1.25rem; }
+
+
+
+/* === Klick-effekt: svart ink ripple + gnistor === */
+:root{
+  --ink: rgba(0,0,0,.9);
+  --ink-soft: rgba(0,0,0,.45);
+}
+
+.hero-click{ position:relative; }
+.click-fun{ transition: transform .15s ease, box-shadow .15s ease; }
+.click-fun:active{ transform: scale(.985); }
+
+/* ring som expanderar (svart) */
+.ripple-ring{
+  position:absolute; pointer-events:none; border-radius:50%;
+  width:22px; height:22px; left:0; top:0;
+  transform:translate(-50%,-50%) scale(0);
+  /* svart kant + svag skugga för djup */
+  border:3px solid var(--ink);
+  box-shadow: 0 0 0 6px var(--ink-soft);
+  opacity:.9;
+  animation:ripple-black .6s ease-out forwards;
+}
+@keyframes ripple-black{
+  to{
+    transform:translate(-50%,-50%) scale(12);
+    opacity:0;
+    box-shadow: 0 0 0 0 var(--ink-soft);
+  }
+}
+
+/* små "bläck-stänk" som flyger ut */
+.sparkle{
+  position:absolute; pointer-events:none;
+  width:7px; height:7px; border-radius:50%;
+  left:0; top:0; transform:translate(-50%,-50%);
+  background: radial-gradient(circle, var(--ink) 0 60%, transparent 61%);
+  /* lätt skugga så de syns på ljus bakgrund */
+  filter: drop-shadow(0 0 4px rgba(0,0,0,.35));
+  animation:spark 800ms ease-out forwards;
+}
+@keyframes spark{
+  to{
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.7);
+    opacity:0;
+  }
+}
+
+/* Mindre rörelse för de som önskar */
+@media (prefers-reduced-motion: reduce){
+  .ripple-ring, .sparkle { animation: none !important; display: none !important; }
+}
+
+/* Interaktiva kort på startsidan */
+.feature-link{ display:block; text-decoration:none; color:inherit; }
+.feature-card{
+  border-radius: var(--radius);
+  transition: transform .16s cubic-bezier(.2,.7,.2,1), box-shadow .16s ease, border-color .16s ease;
+  cursor: pointer;
+}
+
+/* Hover: lyft och väx lite */
+.feature-link:hover .feature-card{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+/* Klick (press): ännu lite större */
+.feature-link:active .feature-card,
+.feature-card:active{
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 16px 36px rgba(0,0,0,.16);
+}
+
+/* Tangentbord: tydlig fokus + lätt lyft */
+.feature-link:focus-visible .feature-card{
+  outline: 3px solid rgba(13,110,253,.35);
+  outline-offset: 3px;
+  transform: translateY(-2px) scale(1.02);
+}
+

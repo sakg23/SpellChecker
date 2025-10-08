@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Check word · Woooords!{% endblock %}
+{% block header %}Check word{% endblock %}
+
+{% block content %}
+<form class="row g-3 mb-4" method="get" action="{{ url_for('check') }}">
+  <div class="col-auto">
+    <input class="form-control" type="text" name="word" placeholder="t.ex. hello" value="{{ word or '' }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">Check</button>
+  </div>
+</form>
+
+{% if status %}
+  <div class="alert alert-{{ status[0] }}">{{ status[1] }}</div>
+{% endif %}
+{% endblock %}

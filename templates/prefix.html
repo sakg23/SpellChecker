@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Prefix search{% endblock %}
+{% block header %}Prefix search{% endblock %}
+
+{% block content %}
+<form class="row g-3 mb-4" method="get" action="{{ url_for('prefix_search') }}">
+  <div class="col-auto">
+    <input class="form-control" name="prefix" value="{{ prefix or '' }}" placeholder="Enter a prefix">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+
+{# highlight-macro for marking matches #}
+{% macro highlight(text, search) -%}
+  {% if search %}
+    {% set tl = text|lower %}
+    {% set sl = search|lower %}
+    {% set pos = tl.find(sl) %}
+    {% if pos != -1 %}
+      {{ text[:pos] }}<span class="highlight">{{ text[pos:pos+search|length] }}</span>{{ text[pos+search|length:] }}
+    {% else %}
+      {{ text }}
+    {% endif %}
+  {% else %}
+    {{ text }}
+  {% endif %}
+{%- endmacro %}
+
+{% if not prefix %}
+  <p class="text-muted">Enter a prefix and press Search.</p>
+{% elif words|length == 0 %}
+  <div class="alert alert-warning">No words start with ”<strong>{{ prefix }}</strong>”.</div>
+{% else %}
+  <ul class="list-group">
+    {% for w in words %}
+      <li class="list-group-item">{{ highlight(w, prefix) | safe }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

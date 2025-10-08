@@ -1,0 +1,18 @@
+Options +ExecCGI
+AddHandler cgi-script .cgi
+DirectoryIndex app.cgi
+
+RewriteEngine On
+# Viktigt: måste sluta med slash!
+RewriteBase /~sakg23/dbwebb-kurser/oopython/me/kmom10/spellchecker/
+
+# Låt /app.cgi/static/... mappas till din riktiga static/-mapp
+RewriteRule ^app\.cgi/static/(.*)$ static/$1 [L]
+
+# Servera riktiga filer/mappar direkt (gäller bl.a. /static/…)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule . - [L]
+
+# Skicka allt annat till app.cgi och behåll PATH_INFO
+RewriteRule ^(.*)$ app.cgi/$1 [QSA,PT,L]
